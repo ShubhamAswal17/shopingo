@@ -151,6 +151,36 @@
     });
   }
 
+
+
+
+   var initWishlist = function() {
+    $(document).on('click', '.wishlist-btn', function(e) {
+      e.preventDefault();
+       var productId = $(this).data('id');
+      var $btn = $(this);
+
+      $.ajax({
+        url: 'add-to-wishlist.php',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+          product_id: productId
+        },
+        success: function(response) {
+            if (response.action === 'added') {
+                $btn.addClass('active');
+            } else if (response.action === 'removed') {
+                $btn.removeClass('active');
+            }
+        },
+        error: function(xhr, status, error) {
+            console.error('Wishlist error:', error);
+        }
+      });
+    });
+  }
+
   // document ready
   $(document).ready(function() {
     
@@ -159,6 +189,7 @@
     initProductQty();
     initJarallax();
     initChocolat();
+    initWishlist();
 
   }); // End of a document
 
